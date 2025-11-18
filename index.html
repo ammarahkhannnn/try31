@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e0bbff;
+    color: #6d28d9;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Pages */
+.page { display: none; padding: 40px; opacity: 0; transition: opacity 0.5s ease-in-out; }
+.active { display: block; opacity: 1; }
+
+/* Text effects */
+.hb-text, .question { font-size: 2rem; margin-top: 20px; }
+.hb-text { font-size: 3rem; font-weight: bold; color: #6d28d9; animation: pop 1.3s ease-in-out infinite alternate; }
+@keyframes pop { from { transform: scale(1); } to { transform: scale(1.15); } }
+.sparkle-text { animation: glow 1.5s ease-in-out infinite alternate; color: #6d28d9; }
+@keyframes glow { from { text-shadow: 0 0 8px #6d28d9; } to { text-shadow: 0 0 18px #a78bfa; } }
+
+/* Images */
+.photo, .cat-wizard, .static, .flower-img { width: 250px; border-radius: 20px; margin-top: 20px; transition: transform 0.3s ease; }
+.photo:hover, .cat-wizard:hover, .static:hover, .flower-img:hover { transform: scale(1.1); }
+
+/* Buttons */
+button { margin-top: 30px; padding: 12px 25px; border: none; border-radius: 10px; font-size: 1.2rem; cursor: pointer; background: #ffd8e1; color: #6d28d9; font-weight: bold; }
+.red-btn { background: #ffb6b6; color: #6d28d9; }
+.blue-btn { background: #b6d8ff; color: #6d28d9; }
+.bounce { animation: bounce 1.4s infinite; }
+@keyframes bounce { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-6px);} }
+
+/* Cake */
+.cake { margin: 40px auto; width: 200px; height: 150px; background: #ffb6d5; border-radius: 10px; position: relative; }
+.candle { width: 20px; height: 40px; background: #fff5b1; margin: auto; margin-top: -30px; border-radius: 5px; position: relative; }
+.flame { width: 14px; height: 20px; background: #fff5b1; border-radius: 50%; position: absolute; left: 3px; top: -20px; animation: flicker 0.15s infinite alternate; }
+@keyframes flicker { from{ transform: scale(1);} to{ transform: scale(1.2);} }
+
+#old-text { margin-top: 20px; font-size: 1.7rem; display: none; color: #6d28d9; }
+
+/* Confetti */
+.confetti { position: fixed; width: 10px; height: 10px; top: -20px; animation: fall linear infinite; border-radius: 50%; }
+@keyframes fall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(120vh) rotate(360deg); } }
+
+/* Glitter */
+.glitter { position: fixed; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; animation: glitterFall 1s linear infinite; }
+@keyframes glitterFall { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(100vh) rotate(360deg); } }
+
+</style>
+</head>
+<body>
+
+<!-- Pages 1–8 -->
+<div id="page1" class="page active">
+    <h1 class="hb-text" data-text="HAPPY BIRTHDAY MY FAV HOOMAN🎉💜"></h1>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/picture_bday/refs/heads/main/download%20(9).jpeg" class="photo">
+    <br><button onclick="nextPage(2)">Next →</button>
+</div>
+
+<div id="page2" class="page">
+    <h2>Tap the flames to blow the candles 🎂</h2>
+    <div class="cake" onclick="blow()">
+        <div class="candle">
+            <div id="flame" class="flame"></div>
+        </div>
+    </div>
+    <div id="old-text">You are a grandma now 👵🎉</div>
+    <button onclick="nextPage(3)">Next →</button>
+</div>
+
+<div id="page3" class="page">
+    <h2 class="question" data-text="Are you aware that you are gorjus? 💖"></h2>
+    <button class="red-btn" onclick="nextPage(4)">YES</button>
+    <button class="blue-btn" onclick="nextPage(4)">YES (in blue)</button>
+</div>
+
+<div id="page4" class="page">
+    <h2 class="question sparkle-text" data-text="🐱💜 Magical cat blesses you 💜🐱"></h2>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try11/refs/heads/main/wizard%20cat%20icon.jpeg" class="cat-wizard">
+    <br>
+    <button class="red-btn bounce" onclick="nextPage(5)">Yes, I accept</button>
+</div>
+
+<div id="page5" class="page">
+    <h2 class="question sparkle-text">Wizard cat found some pictures 💜🐱</h2>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try11/refs/heads/main/wizard%20cat%20icon.jpeg" class="cat-wizard">
+    <br>
+    <button class="red-btn bounce" onclick="nextPage(6)">Next →</button>
+</div>
+
+<div id="page6" class="page">
+    <h2 class="question">Shocking picture 💜🐱</h2>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try22/refs/heads/main/WhatsApp%20Image%202025-11-18%20at%2014.53.07_5bb4a1bc.jpg" class="static">
+    <br>
+    <button onclick="nextPage(7)">Next →</button>
+</div>
+
+<div id="page7" class="page">
+    <h2 class="question sparkle-text">Welcome home cheater 💜🐱</h2>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try22/refs/heads/main/WhatsApp%20Image%202025-11-18%20at%2014.59.58_37829267.jpg" class="cat-wizard">
+    <br>
+    <button onclick="nextPage(8)">Next →</button>
+</div>
+
+<div id="page8" class="page">
+    <h2 class="question sparkle-text">U cheated and still got a cake 💜🐱</h2>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try24/refs/heads/main/WhatsApp%20Image%202025-11-18%20at%2015.32.24_69f44604.jpg" class="cat-wizard">
+    <br>
+    <button onclick="nextPage(9)">Next →</button>
+</div>
+
+<!-- Page 9 -->
+<div id="page9" class="page">
+    <h2 class="question sparkle-text">🌸 Flowers for you 🌸</h2>
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try28/refs/heads/main/download%20(12).jpeg" class="flower-img">
+    <img src="https://raw.githubusercontent.com/ammarahkhannnn/try28/refs/heads/main/download%20(13).jpeg" class="flower-img">
+    <br>
+    <button id="acceptBtn" class="red-btn bounce">Accept 🌸</button>
+    <button id="nextPageBtn" class="red-btn bounce" style="display:none;">Next →</button>
+</div>
+
+<script>
+function nextPage(num){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page'+num).classList.add('active');
+}
+
+// Cake blow confetti
+function blow(){
+    document.getElementById('flame').style.display='none';
+    document.getElementById('old-text').style.display='block';
+    for(let i=0;i<50;i++){
+        let c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.background=`hsl(${Math.random()*360},70%,85%)`;
+        c.style.animationDuration=(2+Math.random()*2)+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),4000);
+    }
+}
+
+// Glitter on accept button page9
+document.getElementById('acceptBtn').addEventListener('click',()=>{
+    for(let i=0;i<50;i++){
+        let g=document.createElement('div');
+        g.className='glitter';
+        g.style.left=Math.random()*100+'vw';
+        g.style.background=`hsl(${Math.random()*360},70%,85%)`;
+        document.body.appendChild(g);
+        setTimeout(()=>g.remove(),2000);
+    }
+    document.getElementById('nextPageBtn').style.display='inline-block';
+});
+
+// Typing effect
+document.querySelectorAll('[data-text]').forEach(el=>{
+    let text=el.dataset.text; el.textContent=''; let i=0;
+    let interval=setInterval(()=>{
+        el.textContent+=text[i]; i++;
+        if(i>=text.length) clearInterval(interval);
+    },50);
+});
+</script>
+</body>
+</html>
